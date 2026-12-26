@@ -1,5 +1,38 @@
 # CartwiseCommerce
 
+## Static portfolio preview
+
+The ready-to-serve preview lives in `docs/`. It assumes the exact case-sensitive URL prefix `/CartwiseCommerce/`. For a repository named CartwiseCommerce serving Pages from the branch's /docs folder, the complete upload set is
+
+- `docs/index.html`
+- `docs/assets/index-CBWxwfwv.css`
+- `docs/assets/index-zgB7GETo.js`
+
+Keep the directory structure. The public URL ends in `/CartwiseCommerce/`, without `docs`. Opening index.html from disk or serving at the domain root will not resolve these asset paths. No server code, environment files, dependencies or other repository files are required for the site. Public repository contents outside docs would also be visible as source. Nothing has been deployed.
+
+The preview starts with nine fictional products and no orders. Each tab holds its own cart and simulated orders in memory. Reload clears both. “Refresh orders” only rereads the current tab's list. Prices and statuses are client-controlled demonstrations. There are no accounts, payment or personal information fields, backend requests, database, analytics or app persistence. Use fictional search terms only. The static host still receives ordinary page and asset requests and may log them. Browsers may cache public assets.
+
+### Files to keep in the public repository
+
+Keep the three generated files above in `docs/`. Keep these sources alongside that directory so contributors can rebuild the preview and run the local demo.
+
+| Purpose | Files |
+| --- | --- |
+| Project documentation and configuration | `README.md`, `.gitignore`, `package.json` |
+| Static build, in-memory store and optional browser test | `preview/build.mjs`, `preview/store.js`, `preview/check.cjs` |
+| Shared UI and fictional catalogue | `web/index.html`, `web/main.jsx`, `web/Art.jsx`, `web/style.css`, `db/products.json` |
+| Local API, database and tests | `api/domain.js`, `api/server.js`, `db/store.js`, `db/seed.js`, `test/store.test.js` |
+
+Only `docs/` is served by Pages. Keep environment files, credentials, local dependency folders, database exports, logs and temporary builds out of the repository. Playwright and Chrome are optional prerequisites for the browser check and are supplied separately.
+
+### Reproducing the preview
+
+From the repository root with the declared dependencies already available, run `node preview/build.mjs`. An optional first argument points to an existing compatible node_modules folder. The Vite build swaps the shop's HTTP function for `preview/store.js` in memory, bundles the fictional catalogue and inserts a static label and restrictive content security policy. The original local app below remains independent. Review the adapter if web/main.jsx changes. The build preserves existing files, so check for obsolete hashed assets and update this upload list before sharing a rebuilt version.
+
+Run `node preview/check.cjs` with an existing resolvable Playwright package and Chrome. The check starts a temporary loopback server at the project prefix and exercises the actual docs files. Chrome passed at 1280, 375 and 320 pixels wide with only the three expected requests per load, no console errors, no horizontal overflow on checked screens and empty app storage. It verified filtering, keyboard add, quantity changes, totals, checkout, packing, completion, cancellation and reset on reload. This is a local simulation of the hosting path. Live Pages, other browsers and physical phones were not tested.
+
+## Local full-stack demo
+
 A local portfolio store for exploring a small catalogue and managing simulated orders. All nine products, their illustrations and the two sample orders are fictional. No checkout fields, payment processor, customer details, tracking or real shipments. Use synthetic examples only.
 
 ## Run locally
