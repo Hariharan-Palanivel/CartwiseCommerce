@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "name": "Arc Desk Lamp",
+    "category": "Workspace",
+    "cents": 6800,
+    "description": "Warm glow, adjustable shade"
+  },
+  {
+    "id": 2,
+    "name": "Loop Headphones",
+    "category": "Audio",
+    "cents": 12900,
+    "description": "Cushioned over-ear fit"
+  },
+  {
+    "id": 3,
+    "name": "Field Tote",
+    "category": "Carry",
+    "cents": 3400,
+    "description": "Heavyweight cotton canvas"
+  },
+  {
+    "id": 4,
+    "name": "Pebble Speaker",
+    "category": "Audio",
+    "cents": 5900,
+    "description": "Compact wireless sound"
+  },
+  {
+    "id": 5,
+    "name": "Studio Journal",
+    "category": "Workspace",
+    "cents": 1800,
+    "description": "Hardcover, 160 dotted pages"
+  },
+  {
+    "id": 6,
+    "name": "Trail Bottle",
+    "category": "Carry",
+    "cents": 2800,
+    "description": "Insulated steel, 600 ml"
+  },
+  {
+    "id": 7,
+    "name": "Orbit Clock",
+    "category": "Workspace",
+    "cents": 4200,
+    "description": "Quiet quartz movement"
+  },
+  {
+    "id": 8,
+    "name": "Metro Pack",
+    "category": "Carry",
+    "cents": 8600,
+    "description": "Water-resistant, 18 litres"
+  },
+  {
+    "id": 9,
+    "name": "Pocket Radio",
+    "category": "Audio",
+    "cents": 7500,
+    "description": "Analogue dial, FM tuner"
+  }
+]
